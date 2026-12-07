@@ -67,12 +67,12 @@ clap = { version = "4.6.10", features = ["derive"], optional = true }
 clap_complete = { version = "4", optional = true }
 # Only system-timezone datetime parsing is needed; no serde or named-zone
 # lookup support (R26 --start-datetime/--stop-datetime).
-jiff = { version = "1.0", default-features = false, features = ["std", "tz-system"], optional = true }
+jiff = { version = "1.1", default-features = false, features = ["std", "tz-system"], optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 thiserror = "2.0.21"
 anyhow = { version = "1.0.105", optional = true }
-ureq = { version = "3.5.2", optional = true }
+ureq = { version = "3.6.0", optional = true }
 tempfile = { version = "3.27.0", optional = true }
 
 [dev-dependencies]
