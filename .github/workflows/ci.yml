@@ -166,7 +166,7 @@ jobs:
       - name: Clippy (no default features, all targets, -D warnings)
         run: cargo clippy --locked --all-targets --no-default-features -- -D warnings
 
-  # ── MSRV: the minimum toolchain the crate claims (rust-version) ─────────────
+  # ── MSRV compatibility with locked dependencies ───────────────────────────
 
   msrv:
     name: MSRV (1.88)

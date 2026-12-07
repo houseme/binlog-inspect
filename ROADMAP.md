@@ -82,7 +82,7 @@ Status markers use `done` for implemented and verified work, `partial` for a del
 - **R34 [backlog] MariaDB-specific event types** (GTID 163 etc.). Requires MariaDB reference implementation and samples; not implementable from this repository alone.
 - **R35 [done W3] Advisory `log_pos` continuity checking**: non-fatal stderr warnings (offset + size mismatch, zero log_pos ignored, buffer capped) and `BinlogParser::take_warnings` for library callers.
 - **R36 [done W3] Tolerance policy**: a row event may declare fewer columns than the table map (missing tail columns render as `absent`); declaring more is still an error.
-- **R37 [done W4] The CLI layer moved behind a default-on `cli` feature** (clap, clap_complete, jiff, anyhow; binary declares `required-features = ["cli"]`). The manifest declares Rust 1.88 and CI runs its check/test gate (R43). Local verification uses the installed stable toolchain as required by AGENT.md.
+- **R37 [done W4] The CLI layer moved behind a default-on `cli` feature** (clap, clap_complete, jiff, anyhow; binary declares `required-features = ["cli"]`). CI checks and tests with the lockfile on Rust 1.88 (R43). Local verification uses the installed stable toolchain as required by AGENT.md.
 - **R38 [partially done W3] `deny.toml` added, and `cargo deny check` (advisories, licenses, bans, sources) runs in the audit workflow** on a daily schedule and on manual dispatch, alongside the RustSec advisory scan; the virtual workspace lib/bin split was closed won't-fix in the W7 batch (see the W7 section).
 - **R39 [done W4/W5] JSON value hardening.**
   Findings A1/A2/A4/A6/A7 of the 2026-11-06 protocol re-review.
