@@ -275,7 +275,7 @@ jobs:
           cat /tmp/release-notes.final.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@40c2ca6ddd77ba2a30bbea8f67409c0f76868d67 # v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
           name: v${{ needs.prepare.outputs.version }}
