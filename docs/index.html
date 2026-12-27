@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect plaintext MySQL binary logs offline with binlog-inspect, a Rust CLI and library. Filter events, compare row changes, and export JSON Lines, text, or CSV." data-zh="使用 Rust 命令行工具和库 binlog-inspect 离线检查 MySQL 明文二进制日志，筛选事件、对比行变更，并导出 JSON Lines、文本或 CSV。">
+  <title data-zh="binlog-inspect — 离线解析 MySQL 二进制日志">binlog-inspect — Offline MySQL binlog inspector</title>
+  <link rel="icon" type="image/svg+xml" href="asset/mark.svg">
+  <link rel="preload" href="asset/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="asset/site.css">
+  <script src="asset/site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9.5a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.09-.71.09-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.37.97.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.32 3.19 1.19a11.14 11.14 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#top"><img src="asset/mark.svg" alt="" width="36" height="36">binlog-inspect</a>
+      <nav id="navigation" aria-label="Main" data-zh-label="主导航">
+        <a href="#examples" data-zh="示例">Examples</a>
+        <a href="#features" data-zh="功能">Features</a>
+        <a href="#quick-start" data-zh="快速开始">Quick start</a>
+        <a class="guide" href="https://github.com/houseme/binlog-inspect/blob/main/docs/USAGE.en.md"><span data-zh="使用文档">Docs</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <div class="controls">
+        <div class="language">
+          <button id="language" aria-expanded="false" aria-controls="languages">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+            <span data-zh="简体中文">English</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="chevron"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="languages" hidden>
+            <button lang="en" aria-pressed="true">English<svg aria-hidden="true"><use href="#done"/></svg></button>
+            <button lang="zh-CN" aria-pressed="false">简体中文<svg aria-hidden="true"><use href="#done"/></svg></button>
+          </div>
+        </div>
+        <button id="theme" aria-label="Dark mode" data-zh-label="深色模式" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.5A9 9 0 0 1 10.5 3.2a9 9 0 1 0 10.3 10.3Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button id="menu" aria-label="Menu" data-zh-label="导航菜单" aria-expanded="false" aria-controls="navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <a class="version" href="https://github.com/houseme/binlog-inspect/blob/main/CHANGELOG.md">
+          <span>v0.6.0</span><span data-zh="更新日志">Release notes</span><svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <h1 id="headline"><span data-zh="MySQL binlog">MySQL binlogs,</span> <em data-zh="离线解析">decoded.</em></h1>
+        <p data-zh="用 Rust 命令行工具和库离线检查 MySQL 明文二进制日志。筛选事件、对比行变更，导出 JSON Lines、文本或 CSV。">A Rust CLI and library for inspecting plaintext MySQL binary logs offline. Filter events, compare row changes, and export JSON Lines, text, or CSV.</p>
+        <div class="actions">
+          <a class="button primary" href="#quick-start"><span data-zh="快速开始">Get started</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button secondary" href="https://github.com/houseme/binlog-inspect"><svg aria-hidden="true"><use href="#github"/></svg><span data-zh="查看 GitHub">View on GitHub</span></a>
+        </div>
+      </div>
+      <img class="stack" src="asset/stack.svg" width="680" height="500" fetchpriority="high" alt="">
+    </section>
+
+    <section id="examples" aria-label="Example commands and output" data-zh-label="命令和输出示例">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="formats" role="group" aria-label="Output preview" data-zh-label="输出预览">
+            <button aria-pressed="true" data-format="text" data-zh="文本">Text</button>
+            <button aria-pressed="false" data-format="jsonl">JSON Lines</button>
+            <button aria-pressed="false" data-format="csv">CSV</button>
+            <button aria-pressed="false" data-format="stats" data-zh="统计">Stats</button>
+          </div>
+          <button class="copy" data-copy="demo-command" aria-label="Copy command" data-zh-label="复制命令">
+            <svg aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制命令">Copy command</span>
+          </button>
+        </div>
+        <div class="terminal-body">
+          <div class="command"><code id="demo-command">binlog-inspect mysql-bin.000001 <b>--format</b><span> text</span></code></div>
+          <div id="output" tabindex="0" role="region" aria-label="Sample output" data-zh-label="示例输出">
+            <!-- Synthetic fixture. Lines below are stdout from the CLI for each mode. -->
+            <pre id="text">1714881600 gtid server=1 pos=48 {"kind":"gtid","gtid":"24bc7850-2c16-11ee-8b86-0242ac120002:1","tag":null}
+1714881600 query server=1 pos=90 {"kind":"query","database":"shop","sql":"BEGIN"}
+1714881600 table_map server=1 pos=135 {"kind":"table_map","table_id":1,"database":"shop","table":"orders","column_count":1}
+1714881601 write_rows server=1 pos=171 {"kind":"rows","table_id":1,"database":"shop","table":"orders","changes":[{"before":null,"after":{"columns":[{"index":0,"name":"@0","mysql_type":"LONG","signedness":"unknown","value":{"type":"int","value":42}}]}}]}
+1714881602 update_rows server=1 pos=213 {"kind":"rows","table_id":1,"database":"shop","table":"orders","changes":[{"before":{"columns":[{"index":0,"name":"@0","mysql_type":"LONG","signedness":"unknown","value":{"type":"int","value":42}}]},"after":{"columns":[{"index":0,"name":"@0","mysql_type":"LONG","signedness":"unknown","value":{"type":"int","value":43}}]}}]}
+1714881602 xid server=1 pos=240 {"kind":"xid","xid":1024}</pre>
+            <pre id="jsonl" hidden>{"offset":4,"timestamp":1714881600,"event_type":"gtid","event_type_code":33,"server_id":1,"event_size":44,"log_pos":48,"payload":{"kind":"gtid","gtid":"24bc7850-2c16-11ee-8b86-0242ac120002:1","tag":null}}
+{"offset":48,"timestamp":1714881600,"event_type":"query","event_type_code":2,"server_id":1,"event_size":42,"log_pos":90,"payload":{"kind":"query","database":"shop","sql":"BEGIN"}}
+{"offset":90,"timestamp":1714881600,"event_type":"table_map","event_type_code":19,"server_id":1,"event_size":45,"log_pos":135,"payload":{"kind":"table_map","table_id":1,"database":"shop","table":"orders","column_count":1}}
+{"offset":135,"timestamp":1714881601,"event_type":"write_rows","event_type_code":30,"server_id":1,"event_size":36,"log_pos":171,"payload":{"kind":"rows","table_id":1,"database":"shop","table":"orders","changes":[{"before":null,"after":{"columns":[{"index":0,"name":"@0","mysql_type":"LONG","signedness":"unknown","value":{"type":"int","value":42}}]}}]}}
+{"offset":171,"timestamp":1714881602,"event_type":"update_rows","event_type_code":31,"server_id":1,"event_size":42,"log_pos":213,"payload":{"kind":"rows","table_id":1,"database":"shop","table":"orders","changes":[{"before":{"columns":[{"index":0,"name":"@0","mysql_type":"LONG","signedness":"unknown","value":{"type":"int","value":42}}]},"after":{"columns":[{"index":0,"name":"@0","mysql_type":"LONG","signedness":"unknown","value":{"type":"int","value":43}}]}}]}}
+{"offset":213,"timestamp":1714881602,"event_type":"xid","event_type_code":16,"server_id":1,"event_size":27,"log_pos":240,"payload":{"kind":"xid","xid":1024}}</pre>
+            <pre id="csv" hidden>timestamp,event_type,database,table,before,after
+1714881601,"write_rows","shop","orders","null","{""columns"":[{""index"":0,""name"":""@0"",""mysql_type"":""LONG"",""signedness"":""unknown"",""value"":{""type"":""int"",""value"":42}}]}"
+1714881602,"update_rows","shop","orders","{""columns"":[{""index"":0,""name"":""@0"",""mysql_type"":""LONG"",""signedness"":""unknown"",""value"":{""type"":""int"",""value"":42}}]}","{""columns"":[{""index"":0,""name"":""@0"",""mysql_type"":""LONG"",""signedness"":""unknown"",""value"":{""type"":""int"",""value"":43}}]}"</pre>
+            <pre id="stats" hidden>{"files":1,"events_total":6,"bytes_total":236,"transactions":1,"by_type":{"gtid":1,"query":1,"table_map":1,"update_rows":1,"write_rows":1,"xid":1},"by_table":{"shop.orders":2},"errors":0}</pre>
+          </div>
+        </div>
+      </div>
+      <div class="example-tools">
+        <a href="asset/mysql-bin.000001" download><svg aria-hidden="true"><use href="#download"/></svg><span data-zh="下载合成示例文件">Download sample binlog</span></a>
+        <button id="wrap" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h14a3.5 3.5 0 0 1 0 7h-4m2-2.5L12.5 19l2.5 2.5M3 18h5"/></svg>
+          <span data-zh="自动换行">Wrap lines</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="feature-heading">
+      <h2 id="feature-heading" data-zh="主要功能">Features</h2>
+      <div class="feature-grid">
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h12m-9 6h13M3 18h12M12 3l3 3-3 3m4 0 3 3-3 3m-4 0 3 3-3 3"/></svg>
+          <h3 data-zh="逐事件读取">Stream large logs</h3>
+          <p data-zh="从本地文件或标准输入逐个读取事件。处理压缩事务时，可将内部事件逐行输出为 JSON Lines。">Read local files or stdin one event at a time. Stream events inside compressed transactions as individual JSON Lines records.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+          <h3 data-zh="组合筛选条件">Filter events</h3>
+          <p data-zh="按表名、事件类型、时间和字节偏移组合筛选。指定完整的 GTID，可精确定位对应的 GTID 事件。">Combine table, event type, time, and byte offset filters. Look up a specific GTID event by its exact identifier.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16m-6-8h3m6 0h3m-1.5-1.5v3"/></svg>
+          <h3 data-zh="对比行变更">Compare row changes</h3>
+          <p data-zh="查看更新前后的列值，区分未记录的列和 SQL NULL。解析器会将 JSON 增量应用到原始值。">Compare before and after values, distinguish missing columns from SQL NULL, and see JSON updates applied to the original document.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12V6l-9-3-9 3v6q0 6 9 10 9-4 9-10ZM8 12l3 3 5-6"/></svg>
+          <h3 data-zh="定位读取错误">Find corrupt events</h3>
+          <p data-zh="校验 CRC32，在截断或校验失败时报告文件偏移。每个原始事件的缓冲区默认上限为 64 MiB。">Verify CRC32 checksums and locate truncated or corrupt events by file offset. Raw event buffers are capped at 64 MiB by default.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8"/></svg>
+          <h3 data-zh="统计筛选结果">Summarize activity</h3>
+          <p data-zh="用 --stats 生成 JSON 汇总，查看筛选后的事件数、字节数、GTID 事件数和各表的行变更数。">Use --stats to count matching events, bytes, and GTIDs in one JSON summary, with row changes broken down by table.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+          <h3 data-zh="集成到 Rust 项目">Use the Rust library</h3>
+          <p data-zh="用 BinlogParser 解析实现了 Read 的数据源，在 Rust 中处理类型化事件。关闭默认功能即可去除 CLI 依赖。">Parse any source that implements Read with BinlogParser. Disable default features to leave out CLI dependencies.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quick-start" aria-labelledby="start-heading">
+      <div>
+        <h2 id="start-heading" data-zh="快速开始">Quick start</h2>
+        <p data-zh="使用当前稳定版 Rust 安装命令行工具。在示例文件所在目录运行以下命令，无需连接 MySQL 服务器。">Install the CLI with stable Rust. Run these commands in the sample file’s directory. No MySQL server is required.</p>
+        <a class="inline-link" href="asset/mysql-bin.000001" download><svg aria-hidden="true"><use href="#download"/></svg><span data-zh="下载 mysql-bin.000001">Download mysql-bin.000001</span></a>
+      </div>
+      <ol>
+        <li>
+          <h3 data-zh="通过 Cargo 安装">Install with Cargo</h3>
+          <div class="snippet">
+            <code id="install">cargo install binlog-inspect <span>--locked</span></code>
+            <button class="copy" data-copy="install" aria-label="Copy install command" data-zh-label="复制安装命令"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+        </li>
+        <li>
+          <h3 data-zh="查看订单表的更新事件">Find updates to the orders table</h3>
+          <div class="snippet">
+            <code id="inspect">binlog-inspect mysql-bin.000001 <span>--table shop.orders</span> <span>--events update_rows</span></code>
+            <button class="copy" data-copy="inspect" aria-label="Copy filter command" data-zh-label="复制筛选命令"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+        </li>
+        <li>
+          <h3 data-zh="将行变更导出到新的 CSV 文件">Export row changes to a new CSV file</h3>
+          <div class="snippet">
+            <code id="export">binlog-inspect mysql-bin.000001 <span>--format csv</span> <span>--output changes.csv</span></code>
+            <button class="copy" data-copy="export" aria-label="Copy export command" data-zh-label="复制导出命令"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="brand" href="#top"><img src="asset/mark.svg" alt="" width="29" height="29">binlog-inspect</a>
+      <a href="https://github.com/houseme/binlog-inspect/blob/main/LICENSE">Apache-2.0</a>
+      <a class="guide" href="https://github.com/houseme/binlog-inspect/blob/main/docs/USAGE.en.md" data-zh="使用文档">Usage guide</a>
+      <a href="https://docs.rs/binlog-inspect/">Rust API</a>
+      <a href="https://crates.io/crates/binlog-inspect">crates.io</a>
+      <a href="https://github.com/houseme/binlog-inspect">GitHub</a>
+    </div>
+  </footer>
+  <div class="notice" role="status"></div>
+</body>
+</html>
