@@ -50,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
@@ -93,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
@@ -107,7 +107,7 @@ jobs:
           BIN=./target/release/binlog-inspect
 
           "$BIN" --version
-          "$BIN" --completions bash | grep -q binlog-inspect
+          "$BIN" --completions bash | grep binlog-inspect > /dev/null
 
           # Synthetic binlog: 4-byte magic followed by one XID event
           # (19-byte header + 8-byte body) — the same bytes as the library
@@ -116,11 +116,11 @@ jobs:
           printf '\376bin\001\000\000\000\020\007\000\000\000\033\000\000\000\037\000\000\000\000\000\052\000\000\000\000\000\000\000' > "$BINLOG"
 
           # JSON Lines: one typed XID event (xid=42, server_id=7, log_pos=31).
-          "$BIN" "$BINLOG" | grep -q '"event_type":"xid"'
-          "$BIN" "$BINLOG" | grep -q '"xid":42'
+          "$BIN" "$BINLOG" | grep '"event_type":"xid"' > /dev/null
+          "$BIN" "$BINLOG" | grep '"xid":42' > /dev/null
 
           # Text and CSV formatters.
-          "$BIN" "$BINLOG" --format text | grep -q 'xid server=7 pos=31'
+          "$BIN" "$BINLOG" --format text | grep 'xid server=7 pos=31' > /dev/null
           "$BIN" "$BINLOG" --format csv > rows.csv
           grep -q '^timestamp,event_type,database,table,before,after' rows.csv
           test "$(wc -l < rows.csv)" -eq 1  # XID is not a row event: header only
@@ -129,7 +129,7 @@ jobs:
           test -z "$("$BIN" "$BINLOG" --events rotate)"
 
           # Statistics.
-          "$BIN" "$BINLOG" --stats | grep -q '"events_total":1'
+          "$BIN" "$BINLOG" --stats | grep '"events_total":1' > /dev/null
 
           # Layered exit codes: 2 usage error, 1 hard error.
           rc=0; "$BIN" "$BINLOG" --events bogus >/dev/null 2>&1 || rc=$?
@@ -148,7 +148,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: rustfmt, clippy
 
@@ -175,7 +175,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: dtolnay/rust-toolchain@360a4e93673de6630fac2478bc9e35244b01a759 # 1.88.0
+      - uses: dtolnay/rust-toolchain@b0370f15e7a32973a9170f1a645263f87c5f1d19 # 1.88.0
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
@@ -199,7 +199,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
@@ -217,7 +217,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: x86_64-unknown-linux-musl
 

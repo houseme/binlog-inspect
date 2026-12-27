@@ -51,7 +51,7 @@ jobs:
           key: fuzz-${{ matrix.target }}
 
       - name: Install cargo-fuzz
-        run: cargo install cargo-fuzz --locked
+        run: cargo install cargo-fuzz --version 0.13.2 --locked
 
       # The Monday cron gets a 900 s round; the daily cron (and a manual
       # dispatch, which carries no schedule) gets the 60 s smoke round.
