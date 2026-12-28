@@ -4,7 +4,7 @@
 
 ## Install and build
 
-Install from crates.io (requires Rust 1.88 or newer), or build and install from source. The project uses the Rust 2024 edition.
+Install from crates.io (requires Rust 1.88 or newer), or build this checkout with Rust 1.89 or newer using the committed lockfile. The project uses the Rust 2024 edition.
 
 ```sh
 cargo install binlog-inspect --locked   # from crates.io, into ~/.cargo/bin

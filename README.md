@@ -59,7 +59,7 @@ cargo run --locked --features remote -- --url https://example.com/mysql-bin.0000
 
 ## Rust toolchain compatibility
 
-Requires Rust 1.88 or newer; the project uses the Rust 2024 edition.
+Building this checkout with the committed lockfile requires Rust 1.89 or newer (Rust 2024 edition).
 
 ## Limitations
 

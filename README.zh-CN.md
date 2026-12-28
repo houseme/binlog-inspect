@@ -59,7 +59,7 @@ cargo run --locked --features remote -- --url https://example.com/mysql-bin.0000
 
 ## Rust 工具链兼容性
 
-需要 Rust 1.88 或更新版本；项目使用 Rust 2024 edition。
+使用当前源码和仓库锁文件构建需要 Rust 1.89 或更新版本（Rust 2024 edition）。
 
 ## 限制
 
