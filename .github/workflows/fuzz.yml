@@ -32,16 +32,16 @@ jobs:
       matrix:
         target: [ parse_binlog, jsonb_via_row ]
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # nightly is deliberately UNPINNED here (a moving ref): libFuzzer's
       # coverage instrumentation requires a nightly rustc and the harness must
-      # track its changes, so the SHA-pinned forms used for the stable/MSRV
+      # track its changes, so the SHA-pinned forms used for the stable
       # toolchains in ci.yml do not apply to this action. checkout/rust-cache
       # below stay SHA-pinned like everywhere else.
       - uses: dtolnay/rust-toolchain@nightly
 
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           # The fuzz directory is a detached workspace with its own target
           # dir; cache it separately from the root workspace builds.

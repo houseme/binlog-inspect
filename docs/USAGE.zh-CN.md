@@ -4,7 +4,7 @@
 
 ## 安装与构建
 
-从 crates.io 安装（需要 Rust 1.88 或更新版本——MSRV 已验证并由 CI 强制执行），或从源码构建、安装。项目使用 Rust 2024 edition。
+从 crates.io 安装（需要 Rust 1.88 或更新版本），或从源码构建、安装。项目使用 Rust 2024 edition。
 
 ```sh
 cargo install binlog-inspect --locked   # 来自 crates.io，安装到 ~/.cargo/bin

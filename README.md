@@ -23,7 +23,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Install and quick start
 
-Install from crates.io (requires Rust 1.88 or newer — the MSRV is verified and CI-enforced; the project uses the Rust 2024 edition). Note: 0.5.0 is a **breaking library release** (structured parser errors, `#[non_exhaustive]` public enums); downstream code needs a wildcard arm for exhaustive `match`es:
+Install from crates.io (requires Rust 1.88 or newer; the project uses the Rust 2024 edition). Note: 0.5.0 is a **breaking library release** (structured parser errors, `#[non_exhaustive]` public enums); downstream code needs a wildcard arm for exhaustive `match`es:
 
 ```sh
 cargo install binlog-inspect --locked
@@ -59,7 +59,7 @@ cargo run --locked --features remote -- --url https://example.com/mysql-bin.0000
 
 ## Rust toolchain compatibility
 
-Requires Rust 1.88 or newer (the MSRV is verified and enforced by a dedicated CI job); the project uses the Rust 2024 edition.
+Requires Rust 1.88 or newer; the project uses the Rust 2024 edition.
 
 ## Limitations
 
